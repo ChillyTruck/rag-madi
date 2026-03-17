@@ -1,0 +1,101 @@
+# ============================================
+# MADI-RAG - Central Configuration
+# ============================================
+
+# --- Paths ---
+# Relative path from madi-rag/ to the folder containing the master's documents.
+# It resolves automatically to an absolute path at runtime.
+data_root: "../MADI"
+
+# --- Supported File Types ---
+# The system will only process files with these extensions.
+# Organized by implementation priority.
+supported_extensions:
+  - ".pdf"
+  - ".pptx"
+  - ".docx"
+  - ".ipynb"
+  - ".py"
+  - ".R"
+  - ".r"
+  - ".txt"
+  - ".tex"
+  - ".html"
+
+# Extensions that the scanner will report but NOT process.
+# These are binary, multimedia, or data files that do not provide useful text.
+ignored_extensions:
+  - ".zip"
+  - ".tar.gz"
+  - ".h5"
+  - ".pkl"
+  - ".RData"
+  - ".mp4"
+  - ".mkv"
+  - ".wav"
+  - ".jpg"
+  - ".jpeg"
+  - ".png"
+  - ".dbc"
+  - ".csv"
+  - ".odp"
+
+# --- Chunking ---
+# Maximum size of each text chunk (in characters).
+chunk_size: 800
+
+# Overlap between consecutive chunks.
+# Helps prevent context loss at the edges of fragments.
+chunk_overlap: 120
+
+# Minimum size of a chunk to be indexed.
+# Chunks smaller than this are discarded (likely noise).
+min_chunk_size: 50
+
+# --- Embeddings ---
+# Multilingual embeddings model (Spanish + English).
+# BGE-M3: state of the art in multilingual retrieval, ~2.2 GB.
+# Lighter alternative: "Alibaba-NLP/gte-multilingual-base" (~300 MB)
+embedding_model: "BAAI/bge-m3"
+
+# Device to run the embeddings model on.
+# "cpu" for Intel Iris Xe (without CUDA), "cuda" if you had an NVIDIA GPU.
+embedding_device: "cpu"
+
+# Batch size for generating embeddings.
+# With 16 GB RAM and CPU, 32 is a good speed/memory balance.
+embedding_batch_size: 32
+
+# --- Vector Store (ChromaDB) ---
+# Directory where ChromaDB stores the persistent index.
+vector_store_path: "artifacts/index"
+
+# Name of the collection inside ChromaDB.
+collection_name: "madi_docs"
+
+# --- Retrieval ---
+# Number of most relevant chunks to retrieve per query.
+top_k: 5
+
+# Minimum similarity threshold (0.0 to 1.0).
+# Chunks with a score below this value are not returned.
+score_threshold: 0.3
+
+# --- LLM (Ollama) ---
+# Model to use in Ollama. Must be previously downloaded with `ollama pull`.
+llm_model: "gemma3:4b"
+
+# Ollama server URL.
+llm_base_url: "http://localhost:11434"
+
+# Generation temperature.
+# 0.0-0.2: factual and consistent answers (ideal for RAG).
+# 0.5-0.8: more creative but less precise.
+temperature: 0.2
+
+# Maximum number of tokens in the generated response.
+max_tokens: 1024
+
+# --- Logging ---
+log_level: "INFO"
+log_file: "logs/madi_rag.log"

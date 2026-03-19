@@ -1,12 +1,12 @@
-# MADI-RAG: A 100% Local, Privacy-First Knowledge Assistant
+# RAG-MADI: A 100% Local, Privacy-First Knowledge Assistant
 
 ![RAG](https://img.shields.io/badge/Architecture-RAG-blue) ![Local](https://img.shields.io/badge/Execution-100%25%20Local-success) ![Cost](https://img.shields.io/badge/Cost-Zero-brightgreen)
 
-Welcome to the **MADI-RAG** project. 
+Welcome to the **RAG-MADI** project. 
 
 If you've ever finished a Master's degree or worked on a massive project and thought, *"I know I have a slide or a piece of code about this somewhere, but I can't find it,"* this repository is for you.
 
-I built this Retrieval-Augmented Generation (RAG) system to act as a personal, intelligent copilot for all the knowledge, datasets, presentations, and code I accumulated during my Master's in Data Analysis and AI (MADI). 
+I built this Retrieval-Augmented Generation (RAG) system to act as a personal, intelligent copilot for all the knowledge, datasets, presentations, and code I accumulated during my MSc in Data Analysis (MADI). 
 
 More importantly, I built it to prove a point: **we can build powerful, context-aware AI tools without compromising privacy or paying API subscriptions.**
 

@@ -1,8 +1,6 @@
-# RAG-MADI: A 100% Local, Privacy-First Knowledge Assistant
+# A 100% Local, Privacy-First Knowledge Assistant
 
 ![RAG](https://img.shields.io/badge/Architecture-RAG-blue) ![Local](https://img.shields.io/badge/Execution-100%25%20Local-success) ![Cost](https://img.shields.io/badge/Cost-Zero-brightgreen)
-
-Welcome to the **RAG-MADI** project. 
 
 If you've ever finished a Master's degree or worked on a massive project and thought, *"I know I have a slide or a piece of code about this somewhere, but I can't find it,"* this repository is for you.
 
